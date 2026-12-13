@@ -1,0 +1,81 @@
+const express = require('express');
+const router = express.Router()
+const {reviews} = require("../database/models/index.js")
+router.get('/', async (req, res) => {
+    try {
+        const reviewer= await reviews.findAll();
+        res.json(reviewer);
+    } catch (error) {
+        console.error('Error fetching reviews', error);
+        res.status(500).json({ error: 'Failed to fetch reviews ' });
+    }
+});
+router.get('/:id', async (req, res) => {
+    try {
+        const reviewid = await reviews.findByPk(req.params.id);
+        
+        if (!reviewid) {
+            return res.status(404).json({ error: 'reviewid not found' });
+        }
+        
+        res.json(reviewid);
+    } catch (error) {
+        console.error('Error fetching reviewid:', error);
+        res.status(500).json({ error: 'Failed to fetch reviewid' });
+    }
+});
+router.post('/', async (req, res) => {
+    try {
+        const { movieID,userID,rating,reviewText } = req.body;
+        
+        const newreviewer = await reviews.create({
+           movieID,
+           userID,
+           rating,
+           reviewText
+
+        });
+        
+        res.status(201).json(newreviewer);
+    } catch (error) {
+        console.error('Error creating newreviewer:', error);
+        res.status(500).json({ error: 'Failed to create newreviewer' });
+    }
+});
+router.put('/:id', async (req, res) => {
+    try {
+        const { movieID,userID,rating,reviewText } = req.body;
+        
+        const [updatedreviewCount] = await reviews.update(
+            {movieID,userID,rating,reviewText},
+            { where: { id: req.params.id } }
+        );
+        
+        if (updatedreviewCount === 0) {
+            return res.status(404).json({ error: 'review not found' });
+        }
+        
+        const updatedreview = await reviews.findByPk(req.params.id);
+        res.json(updatedreview);
+    } catch (error) {
+        console.error('Error updating review:', error);
+        res.status(500).json({ error: 'Failed to update review' });
+    }
+});
+router.delete('/:id', async (req, res) => {
+    try {
+        const deletedreviewid = await reviews.destroy({
+        where: { id: req.params.id }
+        });
+        
+        if (deletedreviewid === 0) {
+            return res.status(404).json({ error: 'reviewid not found' });
+        }
+        
+        res.json({ message: 'reviewid deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting reviewid:', error);
+        res.status(500).json({ error: 'Failed to delete reviewid' });
+    }
+});
+module.exports =router
