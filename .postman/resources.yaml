@@ -2,6 +2,13 @@
 workspace:
   id: e63d994b-8372-43f4-a510-18a9846a058e
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Christmas movie API: 60199114-afbcc734-9afb-4ac2-bbdb-da8a994bf589
+  globals:
+    ../postman/globals/workspace.globals.yaml: ad81e67a-d4c2-4307-8512-fffe9bf36a0b
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/reviews/5
+method: PUT
+body:
+  type: json
+  content: "{\"movieID\":1,\r
+
+    \"userID\":1,\r
+
+    \"rating\":6,\r
+
+    \"reviewText\":\"mediocore\" }"
+order: 14000

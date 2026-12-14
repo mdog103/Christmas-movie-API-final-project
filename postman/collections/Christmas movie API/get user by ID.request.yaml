@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/users/7
+method: GET
+body:
+  type: json
+  content: "{\"username\":\"alexrodney458\",\r
+
+    \"email\":\"alexrodney458@example.com\"}"
+order: 8000

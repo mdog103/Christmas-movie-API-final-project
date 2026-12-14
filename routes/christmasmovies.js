@@ -28,15 +28,21 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
     try {
         const { title, releaseYear,genre } = req.body;
-        
+
+          if(!title){return res.status(400).json({ error:' title is required'})}
+          if(!releaseYear){return res.status(400).json({error:'releaseYear is required'})}
+          if(!genre){return res.status(400).json({error:'genre is required'})}
+          if(!Number.isInteger(releaseYear)){return res.status(400).json({error:'integer is required'})}
+          if( typeof(title)!==("string")){return res.status(400).json({error:'title string is required'})}
+          if(typeof(genre)!==("string")){return res.status(400).json({error:"genre string is required"})}
         const newMovie = await christmasMovie.create({
             title,
             releaseYear,
             genre
            
         });
-        
-        res.status(201).json(newMovie);
+         res.status(201).json(newMovie);
+         
     } catch (error) {
         console.error('Error creating newMovie:', error);
         res.status(500).json({ error: 'Failed to create newMovie' });

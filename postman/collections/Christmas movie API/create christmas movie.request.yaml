@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/christmasmovies
+method: POST
+body:
+  type: json
+  content: "{\"title\":\"home alone\",\r
+
+    \"releaseYear\":1990,\r
+
+    \"genre\":\"family christmas comedy\"}"
+order: 2000

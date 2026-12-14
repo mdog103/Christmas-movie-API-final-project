@@ -28,7 +28,11 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
     try {
         const { username,email } = req.body;
-        
+         if(!username){return res.status(400).json({ error:' username is required'})}
+          if(!email){return res.status(400).json({ error:' email is required'})}
+          if( typeof(username)!==("string")){return res.status(400).json({error:'username string is required'})}
+          if(typeof(email)!==("string")){return res.status(400).json({error:"email string is required"})}
+          
         const newuser = await user.create({
            username,
            email
@@ -37,13 +41,17 @@ router.post('/', async (req, res) => {
         res.status(201).json(newuser);
     } catch (error) {
         console.error('Error creating newuser:', error);
+        if(error.name ==="SequelizeUniqueConstraintError"){return res.status(409).json({error:'duplicate username' })}
         res.status(500).json({ error: 'Failed to create newuser' });
     }
 });
 router.put('/:id', async (req, res) => {
     try {
         const { username,email } = req.body;
-        
+         if(!username){return res.status(400).json({ error:' username is required'})}
+          if(!email){return res.status(400).json({ error:' email is required'})}
+          if( typeof(username)!==("string")){return res.status(400).json({error:'username string is required'})}
+          if(typeof(email)!==("string")){return res.status(400).json({error:"email string is required"})}
         const [updateduserCount] = await user.update(
             {username,email},
             { where: { id: req.params.id } }
@@ -57,6 +65,7 @@ router.put('/:id', async (req, res) => {
         res.json(updateduser);
     } catch (error) {
         console.error('Error updating user:', error);
+         if(error.name ==="SequelizeUniqueConstraintError"){return res.status(409).json({error:'duplicate username' })}
         res.status(500).json({ error: 'Failed to update user' });
     }
 });

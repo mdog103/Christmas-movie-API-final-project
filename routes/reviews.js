@@ -27,8 +27,17 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
     try {
         const { movieID,userID,rating,reviewText } = req.body;
-        
-        const newreviewer = await reviews.create({
+        if(!movieID){return res.status(400).json({ error:' movieID is required'})}
+        if(!userID){return res.status(400).json({error:'userID is required'})}
+        if(!rating){return res.status(400).json({error:'rating is required'})}
+        if(!reviewText){return res.status(400).json({error:'reviewText is required'})}
+        if(!Number.isInteger(movieID)){return res.status(400).json({error:'integer is required'})}
+         if(!Number.isInteger(userID)){return res.status(400).json({error:'integer is required'})}
+        if(!Number.isInteger(rating)){return res.status(400).json({error:'integer is required'})}
+         if(rating<1||rating>10) {return res.status(400).json({error:'rating between 1-10 is required'})}  
+         if( typeof(reviewText)!==("string")){return res.status(400).json({error:'reviewText string is required'})
+         }
+         const newreviewer = await reviews.create({
            movieID,
            userID,
            rating,
@@ -45,6 +54,15 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
     try {
         const { movieID,userID,rating,reviewText } = req.body;
+         if(!movieID){return res.status(400).json({ error:' movieID is required'})}
+        if(!userID){return res.status(400).json({error:'userID is required'})}
+        if(!rating){return res.status(400).json({error:'rating is required'})}
+        if(!reviewText){return res.status(400).json({error:'reviewText is required'})}
+        if(!Number.isInteger(movieID)){return res.status(400).json({error:'integer is required'})}
+         if(!Number.isInteger(userID)){return res.status(400).json({error:'integer is required'})}
+        if(!Number.isInteger(rating)){return res.status(400).json({error:'integer is required'})}
+         if(rating<1||rating>10) {return res.status(400).json({error:'rating between 1-10 is required'})}  
+         if( typeof(reviewText)!==("string")){return res.status(400).json({error:'reviewText string is required'})}
         
         const [updatedreviewCount] = await reviews.update(
             {movieID,userID,rating,reviewText},
