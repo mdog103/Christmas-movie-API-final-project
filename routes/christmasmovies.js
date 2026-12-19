@@ -1,10 +1,23 @@
 const express = require('express');
 const router = express.Router()
-const {christmasMovie} = require("../database/models/index.js")
+const {christmasMovie, sequelize} = require("../database/models/index.js");
+const requireAuth = require('../middleware/requireAuth.js');
+const requireadmin = require('../middleware/requireadmin.js')
+const {Op} = require('sequelize')
 
 router.get('/', async (req, res) => {
-    try {
-        const movies= await christmasMovie.findAll();
+    try { const {title,genre,releaseYear} = req.query
+    const where = {};
+    if (title){where.title = {[Op.like]:`%${title}%`}}
+    if (genre){where.genre =genre}
+    if (releaseYear){where.releaseYear=Number(releaseYear)}
+   
+    if(releaseYear&&!Number.isInteger(Number(releaseYear))){
+      
+  
+
+     res.status(400).json({error:'release year must be an integar'})}
+        const movies= await christmasMovie.findAll({where});
         res.json(movies);
     } catch (error) {
         console.error('Error fetching christmasMovie:', error);
@@ -25,7 +38,7 @@ router.get('/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch movieID' });
     }
 });
-router.post('/', async (req, res) => {
+router.post('/',requireAuth,requireadmin, async (req, res) => {
     try {
         const { title, releaseYear,genre } = req.body;
 
@@ -48,9 +61,16 @@ router.post('/', async (req, res) => {
         res.status(500).json({ error: 'Failed to create newMovie' });
     }
 });
-router.put('/:id', async (req, res) => {
+router.put('/:id',requireAuth,requireadmin, async (req, res) => {
     try {
         const { title,releaseYear,genre } = req.body;
+        
+          if(!title){return res.status(400).json({ error:' title is required'})}
+          if(!releaseYear){return res.status(400).json({error:'releaseYear is required'})}
+          if(!genre){return res.status(400).json({error:'genre is required'})}
+          if(!Number.isInteger(releaseYear)){return res.status(400).json({error:'integer is required'})}
+          if( typeof(title)!==("string")){return res.status(400).json({error:'title string is required'})}
+          if(typeof(genre)!==("string")){return res.status(400).json({error:"genre string is required"})}
         
         const [updatedmovieCount] = await christmasMovie.update(
             { title, releaseYear,genre },
@@ -68,7 +88,7 @@ router.put('/:id', async (req, res) => {
         res.status(500).json({ error: 'Failed to update movie' });
     }
 });
-router.delete('/:id', async (req, res) => {
+router.delete('/:id',requireAuth,requireadmin, async (req, res) => {
     try {
         const deletedmoviesid = await christmasMovie.destroy({
         where: { id: req.params.id }

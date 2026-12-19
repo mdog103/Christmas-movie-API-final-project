@@ -1,4 +1,5 @@
 const express = require('express');
+require('dotenv').config();
 const {sequelize} = require('./database/models/index.js')
 const app = express();
 const christmasMovie = require("./routes/christmasmovies.js")
@@ -6,7 +7,6 @@ const user = require("./routes/users.js")
 const reviews = require("./routes/reviews.js")
 const logger = require("./middleware/logger.js")
 const errorhandler = require("./middleware/errorhandler.js");
-const Test = require('supertest/lib/test.js');
 app.use(logger)
 app.use(express.json());
 app.use("/api/christmasmovies",christmasMovie)

@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test":"jest",
+    "test": "jest",
     "setup": "node database/setup.js",
-    "seed": "node database/seed.js"
+    "seed": "node database/seed.js",
+    "start":"node server.js"
   },
   "repository": {
     "type": "git",
@@ -21,8 +22,11 @@
   },
   "homepage": "https://github.com/mdog103/christmas-movie-API-final-project#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jest": "^30.5.2",
+    "jsonwebtoken": "^9.0.3",
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1",
     "supertest": "^7.3.2"
