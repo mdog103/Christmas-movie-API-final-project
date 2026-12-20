@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: Christmas movie is recieved by ID, authentication is not required, returns 200 for success and 404 if not exist.
 url: http://localhost:3000/api/christmasmovies/10
 method: GET
 order: 3000

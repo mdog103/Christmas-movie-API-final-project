@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: delete existing review by ID, required Bearer token, specify who has permission to delete the review, included expected success and error status.
 url: " http://localhost:3000/api/reviews/5"
 method: DELETE
 order: 15000

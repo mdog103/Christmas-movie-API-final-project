@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: https://christmas-movie-api-final-project-1.onrender.com/api/users
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00kr}}"
+order: 18000

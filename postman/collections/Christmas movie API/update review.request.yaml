@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: updates existing review by ID,requires a Bearer token, specify who can edit a review and which field is editable, includes expected success and error status codes.
 url: http://localhost:3000/api/reviews/5
 method: PUT
 body:

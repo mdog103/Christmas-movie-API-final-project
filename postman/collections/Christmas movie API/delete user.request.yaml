@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: User account is deleted by ID, Bearer token is required, users can delete their account and 200 is returned on success and 404 if user doenst exist.
 url: http://localhost:3000/api/users/7
 method: DELETE
 order: 10000

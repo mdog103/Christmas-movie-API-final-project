@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: creates a review for an existing movie, requires a Bearer token, requires movieID,rating(1-10), and reviewText, automatically identifies user through their token, returns 201 on success and 400 for invalid input.
 url: http://localhost:3000/api/reviews
 method: POST
 body:

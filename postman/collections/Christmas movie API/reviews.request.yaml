@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://christmas-movie-api-final-project-1.onrender.com/api/reviews
+method: GET
+order: 23000

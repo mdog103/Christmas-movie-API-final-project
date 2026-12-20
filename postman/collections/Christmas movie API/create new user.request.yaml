@@ -7,4 +7,5 @@ body:
   content: "{\"username\":\"alexrodney458\",\r
 
     \"email\":\"alexrodney458@example.com\"}"
+examples: .resources/create new user.resources/examples
 order: 7000

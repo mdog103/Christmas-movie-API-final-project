@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: This endpoint retrieves all reviews and a 200 ok request is expected without authentication.
 url: http://localhost:3000/api/reviews
 method: GET
 order: 11000

@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: https://christmas-movie-api-final-project-1.onrender.com/api/users
+  method: POST
+  body:
+    type: json
+    content: "{\"username\":\"alexrodney458\",\r
+
+      \"email\":\"alexrodney458@example.com\",\r
+
+      \"password\":\"alexrod457\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: ""
+  headers:
+    :status: "201"
+    date: Sat, 19 Dec 2026 21:21:58 GMT
+    content-type: application/json; charset=utf-8
+    content-length: "68"
+    content-encoding: br
+    etag: W/"55-T/hsCg88B+ZJ68f1h9VamYGKTz8"
+    rndr-id: e191a320-e6bb-4d60
+    server: cloudflare
+    vary: Accept-Encoding
+    x-powered-by: Express
+    x-render-origin-server: Render
+    cf-cache-status: DYNAMIC
+    cf-ray: a6c975c08a9a52e0-ATL
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "username": "alexrodney458",
+        "email": "alexrodney458@example.com",
+        "role": "user"
+      }
+order: 1000

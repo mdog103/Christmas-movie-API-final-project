@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: christmas movie is deleted by ID, requires a admin Bearer token, returns 200 successfull deletion, returns 404 if movie doesn't exist.
 url: http://localhost:3000/api/christmasmovies/10
 method: DELETE
 order: 5000

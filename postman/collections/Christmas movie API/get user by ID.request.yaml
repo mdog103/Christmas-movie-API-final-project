@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: Specific user profile retrieved, bearer tpken is required, account user or admin can be accessed, returns 200 success, and 404 for unauthorized.
 url: http://localhost:3000/api/users/7
 method: GET
 body:

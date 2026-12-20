@@ -1,0 +1,14 @@
+$kind: http-request
+description: new user account that requires username,email and password. No authentication required, 201 created is expected to return
+url: https://christmas-movie-api-final-project-1.onrender.com/api/users/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"email\":\"alexrodney458@example.com\",\r
+
+    \"password\":\"alexrod423\"\r
+
+    }"
+order: 22000

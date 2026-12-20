@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: updates an existing user's username and email, bearer token is required, only account owner and admin can edit, and returns 200 for success and 400 for invalid input
 url: http://localhost:3000/api/users/7
 method: PUT
 body:

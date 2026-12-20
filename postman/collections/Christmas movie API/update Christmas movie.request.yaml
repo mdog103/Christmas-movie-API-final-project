@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: updates an existing movie by ID, requires and admin Bearer token, requires title, releaseYear, and genre, returns 200 for success, 400 for invalid input, 404 movie doesn't exist.
 url: http://localhost:3000/api/christmasmovies/10
 method: PUT
 body:

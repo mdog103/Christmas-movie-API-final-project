@@ -1,0 +1,7 @@
+$kind: http-request
+description: christmas movies are filtered by releaseYear and the query is set to 2004. This is without authentication.
+url: https://christmas-movie-api-final-project-1.onrender.com/api/christmasmovies?releaseYear=2004
+method: GET
+queryParams:
+  releaseYear: "2004"
+order: 24000

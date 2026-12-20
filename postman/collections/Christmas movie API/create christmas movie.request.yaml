@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: new christmas movie is created, admin Bearer token is required, title releaseYear and genre is required, return 201 is created and 400 for successfull invalid input
 url: http://localhost:3000/api/christmasmovies
 method: POST
 body:

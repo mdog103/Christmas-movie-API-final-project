@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: retrieves a new review by ID, authentication is required, returned 200 on success, 404 if doesnt exist.
 url: http://localhost:3000/api/reviews/5
 method: GET
 body:

@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: https://christmas-movie-api-final-project-1.onrender.com/api/users/1
+method: PUT
+body:
+  type: json
+  content: "{\"username\":\"alexrodney459\",\r
+
+    \"email\":\"alexrodney459@example.com\",\r
+
+    \"password\":\"alexrod429\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00kr}}"
+order: 21000

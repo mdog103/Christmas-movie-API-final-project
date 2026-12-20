@@ -1,1 +1,6 @@
 $kind: collection
+description: An API that is testes with different API inputs such as GET,POST,PUT and DELETE for movies,users, and reviews,
+variables:
+  - key: json_web_token_00kr
+    secret: true
+    disabled: false

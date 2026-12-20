@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: https://christmas-movie-api-final-project-1.onrender.com/api/users/login
+method: POST
+body:
+  type: json
+  content: "{\"username\":\"alexrodney458\",\r
+
+    \"email\":\"alexrodney458@example.com\",\r
+
+    \"password\":\"alexrod423\"\r
+
+    }"
+order: 16000

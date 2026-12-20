@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: all users are retrieved, an admin bearer token is recieved, 200 is returned. if its a regular user then 403
 url: http://localhost:3000/api/users
 method: GET
 body:
